@@ -1,0 +1,63 @@
+# Layer after ci/values-openshift-scc.yaml.
+global:
+  image:
+    registry: registry-autopoc-e2e-20261209.apps.ocp-gb.ibm.redhataicatalyst.com
+gateway:
+  image:
+    repository: poc-openshell-e2e-20261209/openshell-gateway
+    digest: sha256:de737727290dceea31aa8f94c6a71a4ee3d1a02714ed2d614dfb0d3f93ea6d4c
+supervisor:
+  image:
+    repository: poc-openshell-e2e-20261209/openshell-supervisor
+    digest: sha256:37fc4eac489f8543dc5cd59aca3cd91157ddd0aa343c8641f1504bf7aaf21349
+  podDisruptionBudget:
+    enabled: true
+sandboxRuntime:
+  image:
+    repository: poc-openshell-e2e-20261209/openshell-sandbox
+    digest: sha256:5ec28a1fe2a3409eeb202791ef6a2b47b057da507b46e4f8b062f34374557194
+sandbox:
+  image:
+    repository: registry-autopoc-e2e-20261209.apps.ocp-gb.ibm.redhataicatalyst.com/poc-openshell-e2e-20261209/openshell-sandbox
+    digest: sha256:5ec28a1fe2a3409eeb202791ef6a2b47b057da507b46e4f8b062f34374557194
+imagePullSecrets:
+  - name: autopoc-e2e-registry
+serviceAccount:
+  create: false
+  name: openshell
+rbac:
+  clusterScoped:
+    create: false
+nodeSelector:
+  kubernetes.io/hostname: ocp-gb-xz56l-worker-3-cpu-f88sc
+resources:
+  requests:
+    cpu: 500m
+    memory: 512Mi
+  limits:
+    cpu: '2'
+    memory: 2Gi
+server:
+  dataStorageClass: ibmc-vpc-block-10iops-tier
+  workspaceStorageClass: ibmc-vpc-block-10iops-tier
+  telemetryEnabled: false
+  sandboxJwt:
+    secretDefaultMode: '0440'
+  sandboxImagePullSecrets:
+    - name: autopoc-e2e-registry
+  auth:
+    allowUnauthenticatedUsers: false
+  tls:
+    enableMtls: true
+  drivers:
+    kubernetes:
+      allowDriverConfig: true
+      resourceAdmission:
+        enabled: true
+gatewayConfig:
+  openshell.gateway.mtls_auth:
+    enabled: true
+  openshell.drivers.kubernetes:
+    supervisor_topology: gateway
+networkPolicy:
+  enabled: true
