@@ -1,0 +1,28 @@
+# UBI build adapted from the operator reference; ship the upstream-style static binary.
+FROM registry.access.redhat.com/ubi9/ubi AS builder
+ENV CARGO_HOME=/usr/local/cargo RUSTUP_HOME=/usr/local/rustup PATH=/usr/local/cargo/bin:$PATH \
+    CC_x86_64_unknown_linux_musl=x86_64-linux-musl-gcc \
+    CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER=x86_64-linux-musl-gcc
+USER 0
+RUN dnf install -y ca-certificates curl-minimal gcc gcc-c++ make cmake pkg-config \
+    clang clang-devel openssl-devel perl-core tar gzip && dnf clean all
+ENV CARGO_BUILD_JOBS=2 CMAKE_BUILD_PARALLEL_LEVEL=2
+RUN curl -fsSL https://musl.cc/x86_64-linux-musl-cross.tgz -o /tmp/musl-cross.tgz \
+    && tar xzf /tmp/musl-cross.tgz -C /opt \
+    && ln -s /opt/x86_64-linux-musl-cross/bin/x86_64-linux-musl-gcc /usr/local/bin/x86_64-linux-musl-gcc \
+    && rm -f /tmp/musl-cross.tgz
+RUN curl -fsSL https://sh.rustup.rs -o /tmp/rustup-init.sh \
+    && sh /tmp/rustup-init.sh -y --profile minimal --default-toolchain 1.95.0 \
+    && rustup target add x86_64-unknown-linux-musl \
+    && rm -f /tmp/rustup-init.sh
+WORKDIR /opt/app-root/src
+COPY . .
+RUN cargo build --release --locked --target x86_64-unknown-linux-musl \
+    -p openshell-sandbox --bin openshell-sandbox
+
+FROM registry.access.redhat.com/ubi9/ubi-minimal
+WORKDIR /opt/app-root/src
+COPY --from=builder /opt/app-root/src/target/x86_64-unknown-linux-musl/release/openshell-sandbox /openshell-sandbox
+RUN chgrp -R 0 /opt/app-root && chmod -R g=u /opt/app-root
+USER 1001
+ENTRYPOINT ["/openshell-sandbox"]
