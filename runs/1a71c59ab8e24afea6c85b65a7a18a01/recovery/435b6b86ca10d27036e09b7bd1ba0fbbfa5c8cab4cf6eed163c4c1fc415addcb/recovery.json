@@ -1,0 +1,69 @@
+{
+  "artifacts": {},
+  "attempt": 1,
+  "folder_id": "1n1WMdauzZWS_w7xBzljvLuDVxP6un3zp",
+  "image": "registry-autopoc-e2e-20261209.apps.ocp-gb.ibm.redhataicatalyst.com/autopoc/autopoc-executive-renderer@sha256:b3f2c685e723ab0bd14a60cbd7ff8a01fd647ff5b197d4b15d56e97f5ab867a8",
+  "input_id": "1uZllyTulSLg-T6ZIfZwrm3Y3U99VHVZ9",
+  "input_sha256": "8dcc694c8efe4270904fe900005b7727563b53e1fca0f8350ba0f8a46206871c",
+  "input_size": 3579929,
+  "job": {
+    "name": "autopoc-executive-d63d592f561a462ac6ed1c54",
+    "namespace": "autopoc-e2e-20261209",
+    "status": "submission_pending"
+  },
+  "launch": {
+    "credentials_secret": "autopoc-google-sa",
+    "namespace": "autopoc-e2e-20261209"
+  },
+  "recovery_id": "17yM8jqDPKCLVriQB4Qr2FgSx34LAMCjU",
+  "recovery_sha256": "9ff4b527570f226d77591eab2400873a37e613b02d809da81505a1527c0fecbb",
+  "render_policy": {
+    "job_deadline_seconds": 3600,
+    "narration": "kokoro",
+    "profile": "kokoro-v3",
+    "render_timeout_seconds": 3000,
+    "scene_policy_sha256": "2058adf1dd5d787bb9c6da4b27f1100e70d690714d3d26699aac09f2e2293016"
+  },
+  "revision": "8dcc694c8efe4270904fe900005b7727563b53e1fca0f8350ba0f8a46206871c",
+  "run_id": "1a71c59ab8e24afea6c85b65a7a18a01",
+  "schema_version": 1,
+  "slots": {
+    "deck": {
+      "file_id": "1Y68QmQTGj60XKErLM2Fx_ckvb7xXviPr",
+      "intent_id": "1-xqmqa34aGDaG7dynpisVTaXpqgQzY-z",
+      "receipt_id": "1gWhbbEQ3MdfSvWaUGZe0mrr1cAfANP4t"
+    },
+    "demo": {
+      "file_id": "1gFAclxXZmUzLz8WT6aih1QKOzwZYK5RE",
+      "intent_id": "1xbfO7S10IyZNBNTWofmBU92AJCfxYyrm",
+      "receipt_id": "1RXaJ5koF5PLxYXN1Hfw7FQBgeVtP_kQx"
+    },
+    "manifest": {
+      "file_id": "1762TLI_myRwdHPBB_5umZkrhAOsLwgZ8",
+      "intent_id": "1Mk51XCHVlKOUvdj91NWdDPPKPO_2VUy-",
+      "receipt_id": "1T_xbCrGyAqeX81Q_nwk5uro-xQVjOQ45"
+    },
+    "pdf": {
+      "file_id": "1vhlIMAZsqqTS-ol9iTkFCQlTMeNCeAI1",
+      "intent_id": "1WYWjpAmyCF14Ec-pMXBVA-T3kTbGTTSw",
+      "receipt_id": "1w4x7jwsCnCgCtNuxagfKVhq4_RK_lZyo"
+    },
+    "source": {
+      "file_id": "1c4JKCCC2Ov8omGwNIdlNq5ton-CfbLfM",
+      "intent_id": "159mAWbdXO4cMdXBFzwodZU9U0k0MK337",
+      "receipt_id": "1YI93UliQIMQp89A0TjqRIkERrgmrMaFV"
+    },
+    "summary": {
+      "file_id": "1peTarBvG0JbwmXqzJi3D8JOiq-o17f94",
+      "intent_id": "1IiJG219fEmPXWbuAsELpY71XbjW6SuSA",
+      "receipt_id": "1av0N8e_yc6ER8NSDP5MFG21RBJYt9uaX"
+    },
+    "video": {
+      "file_id": "1AwWTfXVxyxsQfVLsPtkw6TL6mP_Awqz6",
+      "intent_id": "1jS9VteWp7KFtmoyeKfc9InSRkoYCI-f5",
+      "receipt_id": "1qtQS-sVOXnURJ5v65ijPXFjNGz-1bCDI"
+    }
+  },
+  "status": "inputs_published",
+  "submission_attempts": 1
+}
